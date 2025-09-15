@@ -23,6 +23,20 @@
 
 3. 按照提示选择操作并输入文件路径进行上传
 
+
+Linux环境下建议的完整步骤
+
+   ```
+   mv openlist_upload  /usr/bin/openlist_upload
+   cd /usr/bin/
+   chmod +x openlist_upload
+   ./openlist_upload
+   cd ~/.config/OpenlistAPI/
+   nano config.json
+   ```
+   1、编辑config.json中的服务器IP、令牌、上传目录后进行保存。
+   2、随后在需要任意需要上传目录的文件中，使用 openlist_upload xxxxx.zip 即可上传。
+
 ## 配置
 
 主要配置参数在程序开头的常量中定义：
