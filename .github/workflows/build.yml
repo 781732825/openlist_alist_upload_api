@@ -1,0 +1,27 @@
+name: Auto Build
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auto-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: true
+      - run: mkdir -p dist
+      - run: GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o dist/openlist_alist_upload_api-linux-amd64 .
+      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o dist/openlist_alist_upload_api-windows-amd64.exe .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openlist_alist_upload_api-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
